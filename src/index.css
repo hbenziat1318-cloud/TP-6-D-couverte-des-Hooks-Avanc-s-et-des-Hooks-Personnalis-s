@@ -1,13 +1,213 @@
-body {
+/* src/index.css - Version Ultra Sophistiquée */
+* {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+:root {
+  /* Couleurs néon avancées */
+  --neon-pink: #ff0080;
+  --neon-blue: #00d9ff;
+  --neon-green: #00ff88;
+  --neon-purple: #bd00ff;
+  --neon-orange: #ff6b00;
+  --neon-cyan: #00fff0;
+  
+  /* Gradients complexes */
+  --gradient-holographic: linear-gradient(
+    135deg,
+    #ff0080 0%,
+    #ff8c00 25%,
+    #40ff00 50%,
+    #00ffff 75%,
+    #8000ff 100%
+  );
+  
+  --gradient-glass: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0.025) 100%
+  );
+  
+  --gradient-neon: linear-gradient(
+    45deg,
+    var(--neon-pink),
+    var(--neon-blue),
+    var(--neon-green),
+    var(--neon-purple)
+  );
+  
+  /* Variables avancées */
+  --shadow-3d: 0 20px 40px rgba(0, 0, 0, 0.3),
+               0 0 80px rgba(255, 0, 128, 0.1),
+               inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  
+  --shadow-neon: 0 0 20px currentColor,
+                 0 0 40px currentColor,
+                 0 0 60px currentColor;
+  
+  --border-glow: 1px solid rgba(255, 255, 255, 0.3);
+  
+  /* Animations complexes */
+  --transition-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --transition-elastic: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+body {
+  font-family: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: 
+    radial-gradient(circle at 0% 0%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 100% 0%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(120, 219, 255, 0.2) 0%, transparent 50%),
+    linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+  min-height: 100vh;
+  color: #ffffff;
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Effets de particules animées en arrière-plan */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, 0.3) 0%, transparent 100%),
+    radial-gradient(2px 2px at 40% 70%, rgba(255, 255, 255, 0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 20%, rgba(255, 255, 255, 0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 40%, rgba(255, 255, 255, 0.1) 0%, transparent 100%),
+    radial-gradient(2px 2px at 90% 80%, rgba(255, 255, 255, 0.3) 0%, transparent 100%);
+  background-size: 200px 200px;
+  animation: floatParticles 20s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Animations globales sophistiquées */
+@keyframes floatParticles {
+  0% { transform: translateY(0px) translateX(0px); }
+  100% { transform: translateY(-100px) translateX(50px); }
+}
+
+@keyframes hologramShift {
+  0%, 100% { 
+    filter: hue-rotate(0deg) brightness(1);
+    transform: scale(1);
+  }
+  25% { 
+    filter: hue-rotate(90deg) brightness(1.2);
+    transform: scale(1.02);
+  }
+  50% { 
+    filter: hue-rotate(180deg) brightness(1);
+    transform: scale(1);
+  }
+  75% { 
+    filter: hue-rotate(270deg) brightness(1.2);
+    transform: scale(1.02);
+  }
+}
+
+@keyframes matrixRain {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 0% 100%; }
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes pulse3D {
+  0%, 100% { 
+    transform: perspective(1000px) rotateX(0deg) scale(1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  }
+  50% { 
+    transform: perspective(1000px) rotateX(5deg) scale(1.05);
+    box-shadow: 0 20px 50px rgba(255, 0, 128, 0.4);
+  }
+}
+
+@keyframes morphGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Classes d'animation réutilisables */
+.hologram-effect {
+  animation: hologramShift 6s ease-in-out infinite;
+}
+
+.matrix-effect {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 255, 136, 0.1) 50%,
+    transparent 100%
+  );
+  background-size: 100% 4px;
+  animation: matrixRain 2s linear infinite;
+}
+
+.glitch-effect {
+  animation: glitch 0.5s ease-in-out infinite;
+}
+
+.pulse-3d {
+  animation: pulse3D 3s var(--transition-bounce) infinite;
+}
+
+.morph-gradient {
+  background: var(--gradient-neon);
+  background-size: 400% 400%;
+  animation: morphGradient 8s ease infinite;
+}
+
+/* Scrollbar ultra stylisée */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gradient-neon);
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow-neon);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gradient-holographic);
+  transform: scale(1.1);
+}
+
+/* Selection text stylisée */
+::selection {
+  background: var(--neon-pink);
+  color: white;
+  text-shadow: none;
+}
+
+/* Focus outlines modernes */
+*:focus {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 2px;
+  border-radius: 4px;
 }

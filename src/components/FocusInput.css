@@ -1,0 +1,181 @@
+﻿/* src/components/FocusInput.css */
+.focus-input {
+  text-align: center;
+}
+
+.input-container {
+  position: relative;
+  margin: 3rem 0;
+}
+
+.input-wrapper {
+  position: relative;
+  border-radius: 20px;
+  padding: 3px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.input-wrapper.focused {
+  transform: scale(1.02);
+  background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+  background-size: 400% 400%;
+  animation: gradientShift 2s ease infinite;
+  box-shadow: 
+    0 15px 40px rgba(0, 0, 0, 0.3),
+    0 0 30px rgba(99, 102, 241, 0.5);
+}
+
+.magic-input {
+  width: 100%;
+  padding: 1.5rem 2rem;
+  border: none;
+  border-radius: 18px;
+  font-size: 1.1rem;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  outline: none;
+  color: var(--dark);
+  font-weight: 500;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.magic-input::placeholder {
+  color: var(--gray);
+  font-weight: 400;
+}
+
+.magic-input:focus {
+  background: rgba(255, 255, 255, 0.98);
+  transform: translateY(-2px);
+}
+
+.input-decoration {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  border-radius: 18px;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.input-wrapper.focused .input-decoration {
+  opacity: 1;
+}
+
+.input-sparkle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle, #fff 0%, transparent 70%);
+  border-radius: 50%;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.input-sparkle:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+.input-sparkle:nth-child(2) { top: 20%; right: 15%; animation-delay: 0.5s; }
+.input-sparkle:nth-child(3) { bottom: 15%; left: 20%; animation-delay: 1s; }
+
+@keyframes sparkle {
+  0%, 100% { 
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  50% { 
+    transform: scale(1) rotate(180deg);
+    opacity: 1;
+  }
+}
+
+.input-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, 
+    rgba(255, 255, 255, 0.1) 0%, 
+    rgba(255, 255, 255, 0.2) 50%, 
+    rgba(255, 255, 255, 0.1) 100%);
+  border-radius: 18px;
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+}
+
+.floating-label {
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #ff6b6b, #feca57);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  animation: float 3s ease-in-out infinite;
+}
+
+.focus-controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 2rem 0;
+}
+
+.focus-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sparkle {
+  margin-left: 0.5rem;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.focus-info {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-top: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 768px) {
+  .input-wrapper {
+    margin: 0 1rem;
+  }
+  
+  .magic-input {
+    padding: 1.2rem 1.5rem;
+    font-size: 1rem;
+  }
+  
+  .focus-controls {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .focus-controls .btn {
+    width: 200px;
+  }
+}
